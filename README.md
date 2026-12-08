@@ -71,7 +71,12 @@ stateDiagram-v2
 `results/mvn-test-B.txt` тайлангийн дагуу нийт **16** тест ажилласнаас **15** нь амжилттай тэнцэж, **1** нь унасан байна. Унасан тест нь `ready_turnCrank_lastGumball_goesSoldOut` бөгөөд `assertFalse(m.hasCoin())` нөхцөл дээр унажээ.
 
 * **Баталгаажсан зүйлс:** Тэнцсэн 15 тест нь тус тусын шилжилтийн цэг дээрх төлөв, буцаах утга болон үлдэгдэл бохийн тоо спецификацийн шаардлагад нийцэж байгааг баталсан. Эдгээр тестээр дараах зүйлсийг шалгасан:
-  * *[15 тестийн нэрсийг энд жагсааж нэмнэ]*
+  * * * **Эхлэл:** `init_positive_goesIdle` (n > 0 үед IDLE), `init_zero_goesSoldOut` (n == 0 үед SOLD_OUT)
+  * **IDLE төлөв:** `idle_insertCoin_goesReady`, `idle_ejectCoin_ignored`, `idle_turnCrank_ignored`, `idle_refill_addsGumballsStaysIdle`
+  * **READY төлөв:** `ready_insertCoin_ignored`, `ready_ejectCoin_goesIdle`, `ready_turnCrank_gumballsGt1_goesIdle`, `ready_refill_addsGumballsStaysReady`
+  * **SOLD_OUT төлөв:** `soldOut_insertCoin_rejected`, `soldOut_ejectCoin_ignored`, `soldOut_turnCrank_ignored`, `soldOut_refill_goesIdle`
+  * **Буруу оролт:** `refill_nonPositive_rejectedNoChange` (n <= 0 үед юу ч өөрчлөгдөхгүй)
+*
 * **Баталгаажиж чадаагүй зүйлс:** Тест бүр нэг тодорхой эхлэл төлөвөөс ганц удаагийн шилжилтийг шалгадаг тул олон үйлдэл (`event`) дараалан өрнөх үед төлөв болон дотоод талбаруудын уялдаа зөрж болзошгүйг шууд баталж чадахгүй. `ready_turnCrank_lastGumball_goesSoldOut` тест дээр `assertFalse(m.hasCoin())` унасан нь сүүлийн бохийг гаргаж `SoldOut` төлөвт шилжих үед зоосны төлөв эсвэл холбогдох талбаруудын төлөвлөгдөөгүй зөрүү гарсан байж болохыг харуулж байна.
 
 ---
